@@ -1,0 +1,52 @@
+/* Mục Yoga 200h: kiến thức và kỹ năng cho HLV yoga */
+.y2-chk { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.y2-chk label { display: flex; gap: 8px; align-items: flex-start; background: #fffaf0; border-radius: 10px; padding: 7px 10px; cursor: pointer; font-size: .96rem; line-height: 1.4; }
+.y2-chk input { margin-top: 4px; accent-color: #a87a12; width: 18px; height: 18px; flex: none; }
+.hd-five.y2-3 { grid-template-columns: repeat(3, 1fr); }
+.hd-five.y2-den { grid-template-columns: repeat(3, 1fr); }
+.hd-five.y2-cue { grid-template-columns: repeat(4, 1fr); }
+.y2-spine-btns, .y2-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; }
+.y2-pick span { font-family: "Quicksand", sans-serif; font-weight: 700; color: #6b4423; margin-right: 4px; }
+.y2-spine-btns button, .y2-pick button { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: .93rem; border-radius: 999px; padding: 7px 12px; border: 2px solid #e6c77d; background: #fff; color: #6b4423; cursor: pointer; }
+.y2-spine-btns button.on, .y2-pick button.on { background: #ffd60a; border-color: #ffd60a; }
+.y2-spine-in { display: grid; grid-template-columns: 280px 1fr; gap: 14px; align-items: start; }
+.y2-spine-in svg { width: 100%; height: auto; background: linear-gradient(180deg, #fffdf6, #fdf3dc); border-radius: 16px; }
+.y2-spine-in .hd-out { margin-top: 0; font-weight: 500; line-height: 1.55; }
+.y2-legend { margin: 0 0 8px; font-size: .9rem; font-weight: 700; color: #6b4423; }
+.y2-legend span { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin: 0 4px 0 8px; vertical-align: -1px; }
+.y2-legend span:first-child { margin-left: 0; }
+.y2-range { margin-top: 4px; }
+.y2-scale { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 700; color: #a87a12; padding: 0 4px; }
+.y2-steps { padding-left: 22px; }
+.y2-steps li { margin: 4px 0; }
+.y2-script p { margin: 8px 0; font-size: .97rem; }
+.y2-bar { display: flex; height: 40px; border-radius: 12px; overflow: hidden; margin: 10px 0 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
+.y2-bar div { display: flex; align-items: center; justify-content: center; min-width: 0; transition: flex .4s ease; }
+.y2-bar span { color: #fff; font-weight: 700; font-size: .82rem; text-shadow: 0 1px 2px rgba(0,0,0,.35); white-space: nowrap; }
+.y2-plist { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.y2-plist li { background: #fffaf0; border-radius: 10px; padding: 7px 10px; font-size: .95rem; }
+.y2-plist em { font-style: normal; color: #4e7a3f; font-size: .85rem; font-weight: 700; }
+.y2-flip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.y2-flip button { text-align: left; border: 0; border-radius: 16px; padding: 14px 16px; background: #fde8e4; color: #6b2a16; font-family: "Nunito", sans-serif; font-size: 1rem; line-height: 1.45; cursor: pointer; box-shadow: var(--shadow); min-height: 92px; }
+.y2-flip button::after { content: " 👆"; }
+.y2-flip button.on { background: #e8f3df; color: #2f5524; }
+.y2-flip button.on::after { content: ""; }
+.y2-flip .y2-ok { font-family: "Quicksand", sans-serif; font-weight: 700; color: #4e7a3f; }
+.y2-flip small { display: block; margin-top: 6px; color: #6b4423; font-size: .88rem; font-style: italic; }
+.y2-cueline { background: #fffaf0; border-radius: 14px; padding: 14px 16px; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 1.12rem; line-height: 1.6; text-align: center; }
+.y2-hub { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 16px 0; }
+.y2-hub a { display: block; background: #fff; border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; text-decoration: none; color: inherit; border-top: 6px solid #ffd60a; }
+.y2-hub a:hover { transform: translateY(-2px); }
+.y2-hub img { display: block; width: 100%; height: auto; aspect-ratio: 1200/630; object-fit: cover; }
+.y2-hub div { padding: 10px 14px 14px; }
+.y2-hub h3 { margin: 4px 0 6px; color: #6b4423; font-size: 1.1rem; line-height: 1.35; }
+.y2-hub p { margin: 0; font-size: .95rem !important; color: var(--muted); }
+.y2-hub .tag { font-size: .78rem; }
+.y2-more { background: #fffaf0; border-radius: 14px; padding: 10px 14px; font-size: .96rem; }
+@media (max-width: 760px) {
+  .y2-chk, .y2-plist, .y2-flip, .y2-hub { grid-template-columns: 1fr; }
+  .hd-five.y2-3, .hd-five.y2-den, .hd-five.y2-cue { grid-template-columns: 1fr; }
+  .y2-spine-in { grid-template-columns: 1fr; }
+  .y2-spine-in svg { max-width: 300px; margin: 0 auto; display: block; }
+  .y2-bar span { font-size: .7rem; }
+}
