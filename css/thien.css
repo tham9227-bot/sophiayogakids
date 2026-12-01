@@ -100,3 +100,8 @@
 }
 @media (max-width: 900px) and (min-width: 721px) { .th-prep, .th-daily { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .th-cloud, .th-flame i { animation: none; } }
+.th-photo-sq { max-width: 480px; margin-left: auto; margin-right: auto; }
+.th-quotes { display: grid; gap: 10px; margin: 14px 0; }
+.th-quotes blockquote { margin: 0; background: #fffaf0; border-left: 5px solid #c98a12; border-radius: 0 16px 16px 0; padding: 10px 14px; }
+.th-quotes blockquote p { margin: 0 0 4px; font: 600 1.08rem/1.5 "Quicksand", sans-serif; color: #6b4423; }
+.th-quotes blockquote span { display: block; font-size: .95rem; color: #7a5a3a; }
