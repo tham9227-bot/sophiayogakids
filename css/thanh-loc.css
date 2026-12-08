@@ -1,0 +1,29 @@
+/* 3 bài mẹo tập luyện và ăn uống thanh lọc (hiểu đúng thanh lọc, tập hỗ trợ thanh lọc, một ngày thanh lọc) */
+.tl-organs,.tl-plate{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:18px;align-items:center;background:#fffaf0;border-radius:20px;padding:14px 16px;margin:18px 0;box-shadow:0 3px 12px rgba(107,68,35,.1)}
+.tl-organs .hd-svg,.tl-plate .hd-svg{width:100%;max-width:300px;margin:0 auto;display:block}
+.tl-dots g,.tl-parts path{cursor:pointer;outline:none}
+.tl-dots g circle{stroke:#6b4423;stroke-width:0;transition:stroke-width .2s}
+.tl-dots g:hover circle,.tl-dots g:focus circle,.tl-dots g.on circle{stroke-width:4}
+.tl-parts path{transition:opacity .2s}
+.tl-parts path:hover,.tl-parts path:focus{opacity:.85}
+.tl-parts path.on{stroke:#6b4423}
+@media (max-width:640px){.tl-organs,.tl-plate{grid-template-columns:1fr}}
+.tl-myth{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+.tl-myth button{text-align:left;border:2px solid #f0e2c4;background:#fffdf6;border-radius:16px;padding:14px 16px;font:inherit;color:#4a2f17;cursor:pointer;box-shadow:0 3px 10px rgba(107,68,35,.08)}
+.tl-myth .q{display:block;font-family:"Quicksand",sans-serif;font-weight:700;color:#6b4423}
+.tl-myth .q::after{content:" 👆 Bấm xem";font-size:.8rem;color:#a87a12;font-weight:600}
+.tl-myth .a{display:none;margin-top:8px;font-size:.96rem}
+.tl-myth .open{border-color:#ffd60a;background:#fffbe6}
+.tl-myth .open .a{display:block}
+.tl-myth .open .q::after{content:""}
+@media (max-width:640px){.tl-myth{grid-template-columns:1fr}}
+.tl-day{background:#fffaf0;border-radius:20px;padding:14px 16px;margin:18px 0;box-shadow:0 3px 12px rgba(107,68,35,.1)}
+.tl-hours{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.tl-hours button{flex:0 0 auto;border:2px solid #f0e2c4;background:#fff;border-radius:14px;padding:6px 10px;font:700 .9rem "Quicksand",sans-serif;color:#6b4423;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:58px}
+.tl-hours button span{font-size:1.3rem}
+.tl-hours button.on{background:#ffd60a;border-color:#a87a12}
+.tl-card{background:#fff;border-radius:16px;padding:14px 16px;margin-top:8px;min-height:150px}
+.tl-card .em{font-size:2rem;margin:0}
+.tl-card h3{margin:4px 0 6px;color:#6b4423}
+.tl-nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.tl-nav button[disabled]{opacity:.35;cursor:default}
