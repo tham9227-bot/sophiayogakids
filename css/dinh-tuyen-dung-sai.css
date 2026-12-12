@@ -1,0 +1,41 @@
+/* Bài Định tuyến đúng và sai */
+.dt-why p { margin: 8px 0; }
+.dt-why b, .dt-eight b { color: #6b4423; }
+.dt-eight li { margin: 6px 0; }
+.dt-check { background: #fffaf0; border: 2px solid #f2d27a; border-radius: 18px; padding: 16px 18px; margin: 22px 0; }
+.dt-check-t { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 1.15rem; color: #6b4423; margin: 0 0 4px; }
+.dt-check-s { font-size: .96rem; color: var(--muted); margin: 0 0 10px; }
+.dt-ck { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 12px; cursor: pointer; transition: background .2s; }
+.dt-ck:hover { background: #fff3d1; }
+.dt-ck input { width: 22px; height: 22px; margin-top: 2px; accent-color: #2e9e5b; flex: none; }
+.dt-ck input:checked + span { color: #2e7d4f; }
+.dt-check-r { font-weight: 700; color: #6b4423; margin: 10px 0 8px; }
+.dt-toc { margin-bottom: 18px; }
+.dt-group { font-size: 1.35rem; color: #6b4423; border-bottom: 3px solid #ffd60a; padding-bottom: 6px; margin-top: 38px; scroll-margin-top: 90px; }
+.dt-item { background: #fff; border-radius: 20px; box-shadow: var(--shadow); padding: 16px 18px 12px; margin: 20px 0; scroll-margin-top: 90px; }
+.dt-item h3 { margin: 0 0 10px; font-size: 1.15rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; }
+.dt-item h3 small { font-weight: 600; color: var(--muted); font-size: .9rem; font-style: italic; }
+.dt-num { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; border-radius: 50%; background: #ffd60a; color: #5a3a1a; font-size: .95rem; }
+.dt-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.dt-fig { margin: 0; }
+.dt-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.dt-fig img { width: 100%; height: auto; border-radius: 14px; display: block; background: #fdf8f0; }
+.dt-fig figcaption { font-size: .9rem; color: var(--muted); text-align: center; margin-top: 4px; }
+.dt-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.dt-sai, .dt-dung { border-radius: 14px; padding: 8px 12px; }
+.dt-sai { background: #fff0ef; border-left: 5px solid #e5534b; }
+.dt-dung { background: #eefaf2; border-left: 5px solid #2e9e5b; }
+.dt-h { font-weight: 700; margin: 2px 0 4px; font-family: "Quicksand", sans-serif; }
+.dt-sai .dt-h { color: #c0392b; } .dt-dung .dt-h { color: #23804a; }
+.dt-cmp ul { margin: 0; padding-left: 18px; } .dt-cmp li { margin: 3px 0; font-size: .97rem; }
+.dt-nhac { background: #fff8e1; border-radius: 12px; padding: 8px 12px; margin: 12px 0 4px; font-size: .98rem; }
+.dt-nhac b { color: #6b4423; }
+.dt-credit { font-size: .88rem; color: var(--muted); font-style: italic; margin-top: 18px; }
+.dt-lb { position: fixed; inset: 0; background: rgba(20, 12, 4, .88); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 14px; }
+.dt-lb[hidden] { display: none; }
+.dt-lb img { max-width: 100%; max-height: 100%; border-radius: 10px; background: #fff; }
+.dt-lb-x { position: absolute; top: 12px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #ffd60a; color: #5a3a1a; font-size: 1.3rem; cursor: pointer; }
+@media (max-width: 640px) {
+  .dt-cmp { grid-template-columns: 1fr; }
+  .dt-item { padding: 12px 12px 8px; }
+}
