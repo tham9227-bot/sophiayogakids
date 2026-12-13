@@ -19,7 +19,7 @@ document.querySelectorAll('.filter[data-cat]').forEach(btn => {
     const cat = wasActive ? 'all' : btn.dataset.cat;
     document.querySelectorAll('.post').forEach(post => {
       // Bài có data-only-filter chỉ hiện khi bấm đúng mục của nó
-      const hide = cat === 'all' ? post.hasAttribute('data-only-filter') : post.dataset.cat !== cat;
+      const hide = cat === 'all' ? post.hasAttribute('data-only-filter') : !(post.dataset.cat || '').split(' ').includes(cat);
       post.classList.toggle('hide', hide);
     });
   });
