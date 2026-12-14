@@ -3,6 +3,8 @@
 //   GET  /api/don-hang?so=&t=       buyer polls; once chị marks it paid, a PDF order also gets the file key
 //   POST /api/don-hang/info         buyer presses "Tôi đã chuyển khoản" (hard cards: with name / phone / address) → e-mail to chị
 //   POST /api/quan-ly/*             chị's admin page /quan-ly-don/ (login, list, set status, set her own short password)
+//   POST /api/xem                   page-view beacon from js/main.js → counted in SQLite tables of the same Durable Object
+//   POST /api/quan-ly/thong-ke      view stats for chị's page /thong-ke/ (same login as /quan-ly-don/)
 // PDFs sit encrypted in /tai-ve/ (see files.js); keys are unwrapped at chị's login and kept in the Durable Object.
 import { PW_HASH, FILES } from './files.js';
 import { EmailMessage } from 'cloudflare:email';
@@ -20,13 +22,55 @@ const str = (v, n) => String(v == null ? '' : v).slice(0, n);
 const slugOf = (o) => o.slug || Object.keys(FILES).find((k) => o.deck && FILES[k].title === o.deck) || '';
 
 export class OrderCounter {
-  constructor(ctx) { this.ctx = ctx; this.s = ctx.storage; }
+  constructor(ctx) {
+    this.ctx = ctx; this.s = ctx.storage; this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS xem (d TEXT, p TEXT, n INTEGER, PRIMARY KEY (d, p));
+      CREATE TABLE IF NOT EXISTS khach (d TEXT, v TEXT, PRIMARY KEY (d, v));
+      CREATE TABLE IF NOT EXISTS khach_all (v TEXT PRIMARY KEY, d TEXT);
+      CREATE TABLE IF NOT EXISTS nguon (d TEXT, r TEXT, n INTEGER, PRIMARY KEY (d, r));
+      CREATE TABLE IF NOT EXISTS tieu_de (p TEXT PRIMARY KEY, t TEXT);`);
+  }
+
+  // one page view: day (Vietnam time), path, anonymous visitor id (random, kept in the browser), referrer source
+  view(b) {
+    const p = str(b.p, 200), v = str(b.v, 40);
+    if (!p.startsWith('/') || !/^[a-z0-9]{8,40}$/.test(v)) return;
+    const d = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+    const q = (sql, ...a) => this.sql.exec(sql, ...a);
+    q('INSERT INTO xem VALUES (?, ?, 1) ON CONFLICT (d, p) DO UPDATE SET n = n + 1', d, p);
+    q('INSERT OR IGNORE INTO khach VALUES (?, ?)', d, v);
+    q('INSERT OR IGNORE INTO khach_all VALUES (?, ?)', v, d);
+    q('INSERT INTO nguon VALUES (?, ?, 1) ON CONFLICT (d, r) DO UPDATE SET n = n + 1', d, sourceOf(str(b.r, 300)));
+    if (b.t) q('INSERT INTO tieu_de VALUES (?, ?) ON CONFLICT (p) DO UPDATE SET t = excluded.t', p, str(b.t, 160));
+  }
+
+  stats() {
+    const all = (sql, ...a) => [...this.sql.exec(sql, ...a)];
+    const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+    const ago = (n) => new Date(Date.now() + 7 * 3600e3 - n * 864e5).toISOString().slice(0, 10);
+    const sum = (from) => ({
+      xem: all('SELECT COALESCE(SUM(n), 0) AS n FROM xem WHERE d >= ?', from)[0].n,
+      khach: all('SELECT COUNT(DISTINCT v) AS n FROM khach WHERE d >= ?', from)[0].n,
+    });
+    return {
+      today, start: (all('SELECT MIN(d) AS d FROM xem')[0] || {}).d || today,
+      homnay: sum(today), tuan: sum(ago(6)), thang: sum(ago(29)),
+      tatca: { xem: all('SELECT COALESCE(SUM(n), 0) AS n FROM xem')[0].n, khach: all('SELECT COUNT(*) AS n FROM khach_all')[0].n },
+      ngay: all(`SELECT x.d AS d, x.n AS xem, (SELECT COUNT(*) FROM khach k WHERE k.d = x.d) AS khach
+        FROM (SELECT d, SUM(n) AS n FROM xem WHERE d >= ? GROUP BY d) x ORDER BY x.d DESC`, ago(29)),
+      trang: all(`SELECT x.p AS p, t.t AS t, SUM(x.n) AS n, SUM(CASE WHEN x.d >= ? THEN x.n ELSE 0 END) AS n30
+        FROM xem x LEFT JOIN tieu_de t ON t.p = x.p GROUP BY x.p ORDER BY n DESC LIMIT 300`, ago(29)),
+      nguon: all('SELECT r, SUM(n) AS n FROM nguon GROUP BY r ORDER BY n DESC'),
+    };
+  }
 
   async order(so) { return (await this.s.get('don-' + so)) || null; }
 
   async fetch(req) {
     const url = new URL(req.url), p = url.pathname;
     const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
+
+    if (p === '/xem') { this.view(body); return new Response(null, { status: 204 }); }
 
     if (p === '/new') {
       const so = ((await this.s.get('so')) || 0) + 1;
@@ -96,6 +140,7 @@ export class OrderCounter {
       orders.sort((a, b) => b.so - a.so);
       return json({ total: n, orders });
     }
+    if (p === '/thongke') return json(this.stats());
     if (p === '/setpw') {
       const pw = str(body.pw, 100).trim();
       if (pw.length < 6) return json({ error: 'ngắn quá' }, 400);
@@ -125,6 +170,21 @@ export class OrderCounter {
   }
 }
 
+// where a visitor came from, grouped so chị can read it at a glance
+function sourceOf(ref) {
+  let h = '';
+  try { h = new URL(ref).hostname.replace(/^www\./, ''); } catch (e) { return 'Gõ thẳng / lưu sẵn'; }
+  if (!h || h.endsWith('sophiayogakids.com')) return 'Gõ thẳng / lưu sẵn';
+  if (/facebook|fb\.|messenger/.test(h)) return 'Facebook';
+  if (/google\./.test(h)) return 'Google';
+  if (/zalo/.test(h)) return 'Zalo';
+  if (/youtube|youtu\.be/.test(h)) return 'YouTube';
+  if (/tiktok/.test(h)) return 'TikTok';
+  if (/bing|coccoc|yahoo|duckduckgo/.test(h)) return 'Công cụ tìm kiếm khác';
+  if (/instagram/.test(h)) return 'Instagram';
+  return h.slice(0, 60);
+}
+
 // e-mail chị when a buyer presses "Tôi đã chuyển khoản" (needs the MAIL send_email binding + Cloudflare Email Routing)
 const vnd = (n) => String(n || 0).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' đồng';
 const mimeWord = (s) => '=?UTF-8?B?' + b64(enc.encode(s)) + '?=';
@@ -144,7 +204,9 @@ async function mail(env, o) {
 }
 
 const ROUTES = { 'POST /api/don-hang': '/new', 'GET /api/don-hang': '/status', 'POST /api/don-hang/info': '/info',
-  'POST /api/quan-ly/login': '/login', 'POST /api/quan-ly/list': '/list', 'POST /api/quan-ly/set': '/set', 'POST /api/quan-ly/setpw': '/setpw' };
+  'POST /api/quan-ly/login': '/login', 'POST /api/quan-ly/list': '/list', 'POST /api/quan-ly/set': '/set', 'POST /api/quan-ly/setpw': '/setpw',
+  'POST /api/xem': '/xem', 'POST /api/quan-ly/thong-ke': '/thongke' };
+const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|zalo.*link/i;
 
 export default {
   async fetch(req, env, ctx) {
@@ -152,6 +214,7 @@ export default {
     if (url.pathname.startsWith('/api/')) {
       const route = ROUTES[req.method + ' ' + url.pathname];
       if (!route) return json({ error: 'not found' }, 404);
+      if (route === '/xem' && BOT.test(req.headers.get('user-agent') || '')) return new Response(null, { status: 204 });
       const stub = env.ORDERS.get(env.ORDERS.idFromName('flashcards'));
       const r = await stub.fetch('https://do' + route + url.search, { method: req.method, body: req.method === 'POST' ? await req.text() : undefined });
       if (route !== '/info' || !r.ok) return r;
