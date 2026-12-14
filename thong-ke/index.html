@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Thống kê lượt xem – Sophia Yoga</title>
+  <link rel="icon" href="../images/favicon.png?v=3" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --brown: #6b4423; --dark: #4a2f17; --gold: #a87a12; --yellow: #ffd60a; --bg: #fffdf2; --muted: #8a7560; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--dark); font-family: Nunito, system-ui, sans-serif; font-size: 16px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 16px; }
+    h1 { font-size: 1.4rem; color: var(--brown); margin: 4px 0 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    h2 { font-size: 1.1rem; color: var(--brown); margin: 24px 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 14px; font-size: .92rem; }
+    button, input { font: inherit; }
+    .btn { border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 700; cursor: pointer; background: var(--yellow); color: var(--dark); }
+    .btn.l { background: #fff; border: 2px solid #ecd9a6; color: var(--brown); } .btn.s { padding: 6px 10px; font-size: .88rem; }
+    #login { max-width: 360px; margin: 40px auto; background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 6px 20px rgba(74,47,23,.12); }
+    #login input { width: 100%; padding: 12px; border: 2px solid #ecd9a6; border-radius: 12px; margin: 10px 0; }
+    .err { color: #b5361c; font-weight: 700; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .stat { background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 3px 10px rgba(74,47,23,.08); }
+    .stat .k { font-size: .85rem; font-weight: 800; color: var(--brown); }
+    .stat b { display: block; font-size: 1.6rem; color: var(--gold); line-height: 1.2; margin-top: 4px; }
+    .stat span { font-size: .82rem; color: var(--muted); }
+    .chart { background: #fff; border-radius: 14px; padding: 14px 10px 8px; box-shadow: 0 3px 10px rgba(74,47,23,.08); }
+    .bars { display: flex; align-items: flex-end; gap: 3px; height: 150px; }
+    .bars div { flex: 1; background: #f3c623; border-radius: 4px 4px 0 0; min-height: 2px; position: relative; }
+    .bars div:hover { background: var(--gold); }
+    .axis { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; font-size: .92rem; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #f1e6c8; vertical-align: top; } th { background: #fff3cd; }
+    td.n, th.n { text-align: right; white-space: nowrap; }
+    td a { color: var(--brown); text-decoration: none; } td small { color: var(--muted); }
+    .help { font-size: .9rem; color: var(--muted); background: #fff; border-radius: 12px; padding: 10px 12px; margin-top: 18px; }
+    .me { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: #fff8e1; border-radius: 12px; padding: 10px 12px; margin-top: 14px; font-size: .92rem; }
+    @media (max-width: 600px) { .stats { grid-template-columns: repeat(2, 1fr); } .hide-m { display: none; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" hidden>
+    <h1>🔒 Thống kê lượt xem</h1>
+    <p>Nhập mật khẩu quản lý của cô Sophia (giống trang Quản lý đơn).</p>
+    <input type="password" id="pw" placeholder="Mật khẩu" autocomplete="current-password">
+    <button class="btn" id="go" style="width:100%">Đăng nhập</button>
+    <p class="err" id="lerr"></p>
+  </div>
+  <div id="app" hidden>
+    <h1>📊 Lượt xem website <button class="btn l s" id="reload">↻ Làm mới</button></h1>
+    <p class="sub" id="since"></p>
+    <div class="stats">
+      <div class="stat"><div class="k">Hôm nay</div><b id="h-x">0</b><span id="h-k"></span></div>
+      <div class="stat"><div class="k">7 ngày qua</div><b id="t-x">0</b><span id="t-k"></span></div>
+      <div class="stat"><div class="k">30 ngày qua</div><b id="m-x">0</b><span id="m-k"></span></div>
+      <div class="stat"><div class="k">Từ khi bắt đầu đếm</div><b id="a-x">0</b><span id="a-k"></span></div>
+    </div>
+    <h2>Lượt xem mỗi ngày (30 ngày)</h2>
+    <div class="chart"><div class="bars" id="bars"></div><div class="axis"><span id="ax0"></span><span>hôm nay</span></div></div>
+    <h2>Khách đến từ đâu</h2>
+    <div id="nguon"></div>
+    <h2>Bài được xem nhiều nhất</h2>
+    <div id="trang"></div>
+    <div class="me"><span id="me-t"></span><button class="btn l s" id="me-b"></button></div>
+    <p class="help"><b>Lượt xem</b> = số lần một trang được mở. <b>Người xem</b> = số máy (điện thoại, máy tính) khác nhau đã vào web; một người dùng hai máy sẽ tính là hai. Robot của Google, Facebook không được tính. Số liệu bắt đầu từ ngày gắn bộ đếm (14/12/2026), những ngày trước đó không có.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var S = null;
+  try { S = localStorage.getItem('qld-session'); } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  function num(n) { return String(n || 0).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function dmy(d) { var a = d.split('-'); return a[2] + '/' + a[1] + '/' + a[0]; }
+  function name(r) { return (r.t || r.p).replace(/\s*[–|-]\s*Sophia Yoga.*$/i, ''); }
+  function logout() { S = null; try { localStorage.removeItem('qld-session'); } catch (e) {} $('app').hidden = true; $('login').hidden = false; }
+  function login() {
+    $('lerr').textContent = '';
+    fetch('/api/quan-ly/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pw: $('pw').value.trim() }) })
+      .then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.session) { $('lerr').textContent = j.error === 'khoa' ? 'Nhập sai nhiều lần, chị đợi 15 phút rồi thử lại nhé.' : 'Sai mật khẩu, chị thử lại nhé.'; return; }
+        S = j.session; try { localStorage.setItem('qld-session', S); } catch (e) {}
+        start();
+      }).catch(function () { $('lerr').textContent = 'Chưa kết nối được, chị thử lại nhé.'; });
+  }
+  $('go').onclick = login; $('pw').onkeydown = function (e) { if (e.key === 'Enter') login(); };
+  function load() {
+    fetch('/api/quan-ly/thong-ke', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session: S }) })
+      .then(function (r) { if (r.status === 401) { logout(); throw 0; } return r.json(); }).then(draw).catch(function () {});
+  }
+  function draw(d) {
+    $('since').textContent = 'Bắt đầu đếm từ ngày ' + dmy(d.start) + '. Cập nhật lúc ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + '.';
+    [['h', d.homnay], ['t', d.tuan], ['m', d.thang], ['a', d.tatca]].forEach(function (x) {
+      $(x[0] + '-x').textContent = num(x[1].xem) + ' lượt xem';
+      $(x[0] + '-k').textContent = num(x[1].khach) + ' người xem';
+    });
+    var by = {}; d.ngay.forEach(function (r) { by[r.d] = r; });
+    var days = [], t = new Date(d.today + 'T00:00:00Z');
+    for (var i = 29; i >= 0; i--) { var k = new Date(t - i * 864e5).toISOString().slice(0, 10); days.push(by[k] || { d: k, xem: 0, khach: 0 }); }
+    var max = Math.max.apply(null, days.map(function (r) { return r.xem; }).concat(1));
+    $('bars').innerHTML = days.map(function (r) { return '<div style="height:' + Math.round(r.xem / max * 100) + '%" title="' + dmy(r.d) + ': ' + num(r.xem) + ' lượt xem, ' + num(r.khach) + ' người"></div>'; }).join('');
+    $('ax0').textContent = dmy(days[0].d).slice(0, 5);
+    var tot = d.nguon.reduce(function (a, r) { return a + r.n; }, 0) || 1;
+    $('nguon').innerHTML = d.nguon.length ? '<table><tr><th>Nguồn</th><th class="n">Lượt xem</th><th class="n">Tỉ lệ</th></tr>' + d.nguon.map(function (r) {
+      return '<tr><td>' + esc(r.r) + '</td><td class="n">' + num(r.n) + '</td><td class="n">' + Math.round(r.n / tot * 100) + '%</td></tr>'; }).join('') + '</table>' : '<p>Chưa có số liệu.</p>';
+    $('trang').innerHTML = d.trang.length ? '<table><tr><th>#</th><th>Trang</th><th class="n hide-m">30 ngày</th><th class="n">Tổng</th></tr>' + d.trang.map(function (r, i) {
+      return '<tr><td>' + (i + 1) + '</td><td><a href="' + esc(r.p) + '" target="_blank">' + esc(name(r)) + '</a><br><small>' + esc(r.p) + '</small></td><td class="n hide-m">' + num(r.n30) + '</td><td class="n">' + num(r.n) + '</td></tr>'; }).join('') + '</table>' : '<p>Chưa có số liệu.</p>';
+  }
+  function me() {
+    var off = false; try { off = !!localStorage.getItem('sy-khong-dem'); } catch (e) {}
+    $('me-t').textContent = off ? '✅ Máy này đang KHÔNG được đếm (lượt chị tự xem web không làm tăng số).' : 'Máy này đang được đếm như khách. Nếu đây là máy của chị, bấm để không đếm lượt chị tự xem:';
+    $('me-b').textContent = off ? 'Đếm lại máy này' : 'Không đếm máy này';
+  }
+  $('me-b').onclick = function () { try { if (localStorage.getItem('sy-khong-dem')) localStorage.removeItem('sy-khong-dem'); else localStorage.setItem('sy-khong-dem', '1'); } catch (e) {} me(); };
+  $('reload').onclick = load;
+  function start() { $('login').hidden = true; $('app').hidden = false; me(); load(); }
+  if (S) start(); else $('login').hidden = false;
+})();
+</script>
+</body>
+</html>
