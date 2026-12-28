@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trò chơi đèn giao thông yoga: xanh thì đi, vàng thì chậm, đỏ thì đứng tư thế | Sophia Yoga</title>
+  <meta name="description" content="Trò chơi đèn giao thông yoga cho trẻ 3 đến 9 tuổi: luật chơi, đèn ảo đổi màu ngẫu nhiên kèm tư thế đèn đỏ, ba cách chơi (xe ô tô, bé làm cảnh sát, đèn thở), an toàn, nghiên cứu.">
+  <link rel="canonical" href="https://sophiayogakids.com/tro-choi-den-giao-thong-yoga/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sophiayogakids.com/tro-choi-den-giao-thong-yoga/">
+  <meta property="og:title" content="Trò chơi đèn giao thông yoga: xanh thì đi, vàng thì chậm, đỏ thì đứng tư thế | Sophia Yoga">
+  <meta property="og:description" content="Trò chơi đèn giao thông yoga cho trẻ 3 đến 9 tuổi: luật chơi, đèn ảo đổi màu ngẫu nhiên kèm tư thế đèn đỏ, ba cách chơi (xe ô tô, bé làm cảnh sát, đèn thở), an toàn, nghiên cứu.">
+  <meta property="og:image" content="https://sophiayogakids.com/images/bai-tro-choi-den-giao-thong-yoga.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261127a">
+  <link rel="stylesheet" href="../css/chu-de.css?v=20261027a">
+  <link rel="icon" href="../images/favicon.png?v=3" type="image/png">
+  <style>
+  .nt-box { background: #fffbea; border: 2px solid #ffe58a; border-radius: 22px; padding: 18px 16px; margin: 22px 0; }
+  .nt-box h3 { margin: 0 0 6px; color: var(--brown); }
+  .nt-hint { font-size: .95rem; color: var(--muted); margin: 0 0 10px; }
+  .nt-fig { margin: 18px auto; max-width: 420px; }
+  .nt-fig.nt-wide { max-width: 720px; }
+  .nt-fig img, .nt-two img { width: 100%; height: auto; border-radius: 18px; box-shadow: var(--shadow); display: block; }
+  .nt-fig figcaption, .nt-two figcaption { font-size: .95rem; color: var(--muted); text-align: center; margin-top: 6px; }
+  .nt-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; align-items: start; }
+  .nt-two figcaption { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .nt-two { grid-template-columns: 1fr; } }
+  .nt-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .nt-btns button { font: 700 .95rem Quicksand, sans-serif; border: 2px solid #e5c46b; background: #fff; color: var(--brown); border-radius: 30px; padding: 6px 12px; cursor: pointer; }
+  .nt-btns button.on { background: #ffd60a; border-color: #f5c400; }
+  .nt-step { background: #fff; border-radius: 16px; padding: 12px 14px; min-height: 110px; }
+  .nt-step h4 { margin: 0 0 6px; color: var(--brown); font-size: 1.1rem; }
+  .nt-step p { margin: 0 0 6px; }
+  .nt-flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 14px 0 4px; }
+  .nt-flip { position: relative; min-height: 175px; border: 0; padding: 0; background: none; cursor: pointer; perspective: 900px; text-align: left; font: inherit; color: inherit; }
+  .nt-flip .in { position: relative; display: block; width: 100%; min-height: 175px; transition: transform .5s; transform-style: preserve-3d; }
+  .nt-flip.on .in { transform: rotateY(180deg); }
+  .nt-flip .fa, .nt-flip .fb { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 6px; box-shadow: 0 4px 14px rgba(47,52,36,.08); }
+  .nt-flip .fa { background: #fdf0ec; border: 2px solid #f1c9bd; }
+  .nt-flip .fb { background: #f0f7e6; border: 2px solid #bcd79c; transform: rotateY(180deg); }
+  .nt-flip small { font-size: .8rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+  .nt-flip b { color: var(--brown); font-size: 1.02rem; line-height: 1.4; }
+  .nt-ref { margin: 26px 0 10px; background: #fffdf4; border: 1px solid #f0e2b4; border-radius: 16px; padding: 10px 16px; font-size: .92rem; }
+  .nt-ref summary { cursor: pointer; font-weight: 700; color: var(--brown); }
+  .nt-ref li { margin: 6px 0; }
+  .hv-video { max-width: 520px; margin: 18px auto; }
+  .hv-video video { width: 100%; border-radius: 18px; box-shadow: var(--shadow); display: block; background: #fdf6e9; }
+  .hv-video figcaption { font-size: .95rem; color: var(--muted); text-align: center; margin-top: 6px; }
+  .hv-q { background: #fff; border-radius: 16px; padding: 12px 14px; margin: 10px 0; }
+  .hv-q p { margin: 0 0 6px; font-weight: 700; color: var(--brown); }
+  .hv-res { background: #f0f7e6; border: 2px solid #bcd79c; border-radius: 16px; padding: 12px 14px; margin-top: 12px; display: none; }
+  .hv-res.on { display: block; }
+  .hv-res h4 { margin: 0 0 6px; color: var(--brown); }
+  .hv-res p { margin: 0 0 6px; }
+  .hv-check { list-style: none; padding: 0; margin: 8px 0; }
+  .hv-check li { margin: 6px 0; }
+  .hv-check label { display: flex; gap: 10px; align-items: flex-start; background: #fff; border-radius: 14px; padding: 9px 12px; cursor: pointer; }
+  .hv-check input { width: 22px; height: 22px; flex: 0 0 22px; margin-top: 2px; accent-color: #d4a514; }
+  .hv-check input:checked + span { color: var(--muted); text-decoration: line-through; }
+  .hv-week { font-weight: 700; color: #a87a12; margin: 14px 0 2px; }
+  .hv-prog { height: 12px; background: #fff; border-radius: 10px; overflow: hidden; margin: 8px 0 4px; border: 1px solid #f0e2b4; }
+  .hv-prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffe58a, #f5c400); transition: width .3s; }
+  .hv-msg { background: #fff; border-radius: 16px; padding: 12px 14px; white-space: pre-line; font-size: .98rem; border: 1px dashed #e5c46b; }
+  .hv-copy { margin-top: 8px; font: 700 .95rem Quicksand, sans-serif; border: 2px solid #f5c400; background: #ffd60a; color: var(--brown); border-radius: 30px; padding: 7px 14px; cursor: pointer; }
+  .hv-timer { text-align: center; }
+  .hv-clock { font: 700 3rem Quicksand, sans-serif; color: var(--brown); line-height: 1.1; margin: 6px 0; font-variant-numeric: tabular-nums; }
+  .hv-seg-now { font: 700 1.15rem Quicksand, sans-serif; color: #a87a12; min-height: 1.5em; }
+  .hv-seg-tip { color: var(--text); margin: 4px auto 10px; max-width: 560px; min-height: 3em; }
+  .hv-segs { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+  .hv-segs button { border: 0; padding: 10px 2px; font: 700 .78rem Quicksand, sans-serif; color: #5a3a1c; cursor: pointer; min-width: 0; line-height: 1.2; background: #fff1b8; opacity: .7; white-space: nowrap; padding: 10px 8px; border-radius: 10px; }
+  .hv-segs button:nth-child(even) { background: #ffd98a; }
+  .hv-segs button.on { opacity: 1; box-shadow: inset 0 -4px 0 #6b4423; }
+  .hv-segs button.done { opacity: .45; }
+  @media (max-width: 560px) { .hv-segs button { font-size: .8rem; padding: 8px 6px; } }
+  .hv-ctrl { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .hv-ctrl button { font: 700 1rem Quicksand, sans-serif; border: 2px solid #e5c46b; background: #fff; color: var(--brown); border-radius: 30px; padding: 8px 16px; cursor: pointer; }
+  .hv-ctrl button.main { background: #ffd60a; border-color: #f5c400; }
+  .hv-breath { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .hv-ball { width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff6cc, #ffd60a); box-shadow: 0 6px 20px rgba(168,122,18,.25); transform: scale(.6); transition: transform 4s ease-in-out; }
+  .hv-ball.in { transform: scale(1); }
+  .hv-blabel { font: 700 1.1rem Quicksand, sans-serif; color: var(--brown); min-height: 1.4em; }
+  .hv-ages .nt-step ul { margin: 4px 0 0; padding-left: 20px; }
+  .hv-eye svg { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; }
+  .hv-eye .lb { font: 700 15px Quicksand, sans-serif; fill: #6b4423; text-anchor: middle; }
+  .ym-svg { max-width: 460px; margin: 18px auto; }
+  .ym-svg svg { width: 100%; height: auto; display: block; }
+  .ym-svg .ic { font-size: 30px; text-anchor: middle; }
+  .ym-svg .lb { font: 700 19px Quicksand, sans-serif; fill: #6b4423; text-anchor: middle; }
+  .ym-svg .big { font: 700 44px Quicksand, sans-serif; fill: #6b4423; text-anchor: middle; }
+  .ym-svg .sub { font: 600 17px Nunito, sans-serif; fill: #a87a12; text-anchor: middle; }
+  .ym-svg figcaption { font-size: .95rem; color: var(--muted); text-align: center; margin-top: 6px; }
+  .ym-bell { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .ym-bowl { font-size: 64px; line-height: 1; transition: transform .2s; }
+  .ym-bowl.ring { animation: ymRing 1.2s ease-out; }
+  @keyframes ymRing { 0% { transform: rotate(0); } 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 100% { transform: rotate(0); } }
+  .bc-feet .lb { font-size: 17px; }
+  .tg-stage { background: #fff; border-radius: 16px; padding: 18px 14px; min-height: 96px; display: flex; align-items: center; gap: 14px; margin: 8px 0; }
+  .tg-stage p { margin: 0; font: 700 1.25rem/1.45 Quicksand, sans-serif; color: var(--brown); transition: opacity .6s; }
+  .tg-dot { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff6cc, #ffd60a); transform: scale(.6); transition: transform 3s ease-in-out; }
+  .tg-dot.in { transform: scale(1); }
+  .tg-all { margin: 8px 0 4px; padding-left: 22px; font-size: .97rem; color: var(--muted); }
+  .tg-all li.on { color: var(--brown); font-weight: 700; }
+  .mc-eye { max-width: 560px; }
+  .mc-eye .lb { font-size: 18px; } .mc-eye .sub { font-size: 14px; }
+  .tc-plate { max-width: 520px; }
+  .tc-plate .lb { font-size: 17px; } .tc-plate .sub { font-size: 14px; } .tc-plate .ic { font-size: 26px; }
+  .od-track { text-align: center; }
+  .od-sun { position: relative; height: 26px; border-radius: 20px; background: #fff3cf; border: 2px solid #e5c46b; margin: 12px 0 6px; overflow: hidden; }
+  .od-sun i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #ffe680, #ffd60a); transition: width .4s; }
+  .od-sun span { position: relative; line-height: 22px; font-size: 1.05rem; }
+  .od-num { font: 700 1.25rem Quicksand, sans-serif; color: var(--brown); margin: 4px 0; }
+  .od-num b { font-size: 2rem; color: #a87a12; }
+  .od-add { justify-content: center; }
+  .hs-tube svg, .cn-steps svg { width: 100%; height: auto; display: block; }
+  .hs-tube, .cn-steps { max-width: 560px; }
+  .hs-zone .nt-btns { flex-direction: column; align-items: stretch; }
+  .hs-zone .nt-btns button { text-align: left; }
+  .hs-res { margin-top: 12px; border-radius: 16px; padding: 12px 14px; background: #fff; border: 2px dashed #e5c46b; }
+  .hs-res h4 { margin: 0 0 4px; color: var(--brown); }
+  .hs-res p { margin: 0; }
+  .hs-res.g { background: #eaf7e6; border: 2px solid #7cc46b; }
+  .hs-res.y { background: #fff6d6; border: 2px solid #f2b705; }
+  .hs-res.r { background: #fde6e6; border: 2px solid #d9534f; }
+  .al-row { display: grid; grid-template-columns: 150px 1fr 70px; gap: 10px; align-items: center; margin: 10px 0; font-weight: 600; color: var(--brown); }
+  .al-row input { width: 100%; accent-color: #a87a12; }
+  .al-row b { text-align: right; color: #a87a12; }
+  @media (max-width: 560px) { .al-row { grid-template-columns: 1fr 70px; } .al-row input { grid-column: 1 / -1; grid-row: 2; } }
+  .al-bar { display: flex; height: 28px; border-radius: 14px; overflow: hidden; margin: 14px 0 6px; border: 2px solid #e5c46b; }
+  .al-bar i { display: block; height: 100%; transition: width .3s; }
+  .al-bar .t, .al-legend .t::before { background: #b98a2e; }
+  .al-bar .h, .al-legend .h::before { background: #e0607e; }
+  .al-bar .m, .al-legend .m::before { background: #8a7fd1; }
+  .al-bar .n, .al-legend .n::before { background: #5b8fb0; }
+  .al-bar .c, .al-legend .c::before { background: #d8cfc0; }
+  .al-bar .r, .al-legend .r::before { background: #7cc46b; }
+  .al-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .85rem; color: var(--muted); margin: 0 0 8px; }
+  .al-legend span::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  #alRes p { margin: 4px 0; }
+  .ct-turn { text-align: center; }
+  .ct-clock { font: 700 1.6rem Quicksand, sans-serif; color: var(--brown); }
+  .ct-big { font-size: 1.25rem !important; padding: 14px 28px !important; }
+  .ct-big:disabled { opacity: .45; }
+  .ct-big.pop { animation: ctPop .35s; }
+  @keyframes ctPop { 50% { transform: scale(1.12); } }
+  .hs-tube .sub { font-size: 15px; } .hs-tube .lb { font-size: 18px; }
+  .cn-steps .lb { font-size: 15px; } .cn-steps .ic { font-size: 26px; }
+  .cv-back { max-width: 600px; }
+  .cv-back .lb { font-size: 17px; } .cv-back .sub { font-size: 14px; }
+  .cv-check .hv-check input:checked + span { text-decoration: none; color: var(--brown); font-weight: 700; }
+  .cv-meter { position: relative; height: 30px; border-radius: 16px; background: #fff; border: 2px solid #e5c46b; overflow: hidden; margin: 12px 0 8px; }
+  .cv-meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; transition: width .3s, background .3s; background: #7cc46b; }
+  .cv-meter i.y { background: #f2b705; } .cv-meter i.r { background: #e0607e; }
+  .cv-meter span { position: relative; display: block; text-align: center; line-height: 26px; font: 700 1rem Quicksand, sans-serif; color: var(--brown); }
+  .cm-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 10px 0; }
+  .cm-days button { border: 2px solid #e5c46b; background: #fff; border-radius: 14px; padding: 8px 2px; cursor: pointer; font: 700 .8rem Quicksand, sans-serif; color: var(--brown); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .cm-days button i { font-style: normal; font-size: 1.5rem; line-height: 1; }
+  .cm-days button.on { background: #fff3b0; border-color: #f5c400; }
+  .cm-msg { text-align: center; font-weight: 600; color: var(--brown); min-height: 1.5em; }
+  @media (max-width: 420px) { .cm-days { grid-template-columns: repeat(4, 1fr); } }
+  .gt-clock { text-align: center; margin: 10px 0; }
+  .gt-clock b { display: block; font: 700 3rem Quicksand, sans-serif; color: var(--brown); line-height: 1.1; }
+  .gt-clock span { display: block; font-weight: 700; color: #a87a12; min-height: 1.5em; margin-top: 4px; }
+  .gt-bar { height: 12px; background: #fff; border: 2px solid #e5c46b; border-radius: 10px; overflow: hidden; margin: 8px 0 12px; }
+  .gt-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffd60a, #f5a623); transition: width .9s linear; }
+  .dd-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 10px 0; }
+  .dd-row button { border: 2px solid #9cc9e8; background: #fff; border-radius: 14px; padding: 8px 2px 6px; cursor: pointer; font: 700 .75rem Quicksand, sans-serif; color: var(--brown); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .dd-row button i { display: block; width: 26px; height: 34px; border: 3px solid #5aa7d8; border-top: 0; border-radius: 0 0 8px 8px; background: linear-gradient(to top, transparent 0, transparent 100%); }
+  .dd-row button.on { background: #eaf5fd; }
+  .dd-row button.on i { background: linear-gradient(to top, #8fd0f7 0, #8fd0f7 80%, transparent 80%); }
+  .dd-grid { display: grid; grid-template-columns: minmax(110px, 1.6fr) repeat(7, 1fr); gap: 5px; align-items: center; margin: 10px 0; }
+  .dd-grid b { text-align: center; font: 700 .8rem Quicksand, sans-serif; color: #a87a12; }
+  .dd-lab { font-weight: 700; font-size: .85rem; color: var(--brown); }
+  .dd-grid button { border: 2px solid #e5c46b; background: #fff; border-radius: 10px; padding: 6px 0; font-size: 1.1rem; cursor: pointer; line-height: 1; }
+  .dd-grid button.on { background: #fff3b0; border-color: #f5c400; }
+  @media (max-width: 420px) { .dd-row { grid-template-columns: repeat(4, 1fr); } .dd-grid { grid-template-columns: 82px repeat(7, 1fr); gap: 3px; } .dd-lab { font-size: .72rem; } .dd-grid button { font-size: .9rem; padding: 5px 0; } }
+    .nt-warn{background:#fff6e8;border-left:5px solid #f4a259;border-radius:14px;padding:14px 18px;margin:16px 0}
+    .nt-warn ul{margin:8px 0 0;padding-left:20px}
+  .nt-two.nt-three { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 560px) { .nt-two.nt-three { grid-template-columns: 1fr 1fr; } }
+  .nt-one { max-width: 380px; margin: 18px auto; }
+  .nt-one img { width: 100%; height: auto; border-radius: 18px; box-shadow: var(--shadow); display: block; }
+  .nt-one figcaption { font-size: .95rem; color: var(--muted); text-align: center; margin-top: 6px; }
+  #tgPick button.ok { background: #cfe8b0; } #tgPick button.no { background: #f6d0c4; }
+  .st-f { transition: fill .25s; } .st-f.on { fill: #ffd60a; }
+  .st-b { width: 52px; height: 52px; border-radius: 50%; border: 2px solid #9cc4e4; background: radial-gradient(circle at 35% 30%, #fff, #cfe6f7 60%, #a9cfee); cursor: pointer; font: 700 .85rem Quicksand, sans-serif; color: #4a6f8f; transition: transform .15s; }
+  .st-b.pop { background: #eef4f9; border-style: dashed; transform: scale(.85); color: var(--brown); }
+  .gb-port img { max-width: 420px; margin: 0 auto; display: block; max-height: none; aspect-ratio: auto; object-fit: contain; }
+  .nt-two.nt-port { max-width: 560px; margin-left: auto; margin-right: auto; }
+  @media (max-width: 560px) { .nt-two.nt-port { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <img src="../images/logo.png?v=3" alt="Sophia Yoga" width="60" height="60">
+        <span class="logo-text"><b>Sophia</b> Yoga</span>
+      </a>
+      <button class="menu-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav class="main-nav">
+        <a href="../index.html#gioi-thieu">Về Sophia</a>
+        <a href="../index.html#hlv-tre-em" class="nav-star">Đào tạo HLV Yoga trẻ em</a>
+        <a href="../index.html#yoga-tre-em">Yoga trẻ em</a>
+        <a href="../index.html#yoga-nguoi-lon">Yoga người lớn</a>
+        <a href="../index.html#tieng-anh-hlv">Tiếng Anh cho HLV</a>
+        <a href="../index.html#tai-lieu">Tài liệu &amp; ý tưởng</a>
+        <a href="../index.html#lien-he" class="btn btn-small btn-pink">Đăng ký tư vấn</a>
+      </nav>
+      <div class="lang-switch" aria-label="Ngôn ngữ">
+        <a href="../index.html" lang="vi" class="active">VI</a>
+        <a href="../en/" lang="en" hreflang="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container article cd-article yd-page gb-page nt-page">
+    <a href="../#yoga-tre-em" class="back-link">← Yoga trẻ em</a>
+    <p><span class="tag">Trò chơi yoga cho trẻ</span></p>
+    <h1>Trò chơi đèn giao thông yoga: xanh thì đi, vàng thì chậm, đỏ thì đứng tư thế</h1>
+    <figure class="gb-hero"><img src="../images/tro-choi-den-giao-thong-yoga/01.jpg" alt="Hình minh họa cột đèn giao thông ba màu xanh, vàng, đỏ bên cạnh các bạn nhỏ đang làm tư thế yoga" loading="eager" width="1200" height="900"><figcaption>Đèn xanh: đi. Đèn vàng: đi thật chậm. Đèn đỏ: đứng yên trong một tư thế.</figcaption></figure>
+    <div class="cd-facts">
+      <div><b>👧 Dành cho</b>HLV yoga trẻ em, cô giáo mầm non, bố mẹ</div>
+      <div><b>🧒 Độ tuổi</b>3 đến 9 tuổi</div>
+      <div><b>⏱ Kèm</b>Đèn giao thông ảo đổi màu ngẫu nhiên, gợi ý tư thế cho đèn đỏ, ba cách chơi</div>
+      <div><b>🌿 Cần</b>Ba tấm bìa màu xanh, vàng, đỏ (hoặc dùng đèn ảo trên điện thoại)</div>
+    </div>
+
+    <h2>Vì sao trò này hợp với lớp yoga</h2>
+    <p class="cd-intro">Bé nào cũng biết đèn giao thông. Luật đơn giản, ai cũng hiểu từ lần đầu. Nhưng bên trong là một bài tập khó: đang đi phải dừng lại, đang hào hứng phải đứng yên. Đó chính là tự điều chỉnh, kỹ năng mà lớp yoga trẻ em muốn nuôi dưỡng.</p>
+    <p>Đèn vàng là phần cô thích nhất. Đi thật chậm như con rùa, như đang bước trên băng. Bé học rằng giữa nhanh và dừng còn có “chậm”. Cơ thể chậm thì hơi thở cũng chậm theo.</p>
+
+    <h2>Đèn ảo: thử ngay</h2>
+    <p>Bấm bắt đầu. Đèn tự đổi màu sau vài giây. Khi đèn đỏ, trang gợi ý một tư thế để cả lớp cùng đứng.</p>
+    <div class="nt-box" id="dgtBox" style="text-align:center">
+      <div style="display:inline-flex;flex-direction:column;gap:10px;background:#3b3b3b;padding:14px 18px;border-radius:26px">
+        <div id="dgtD" style="width:64px;height:64px;border-radius:50%;background:#5a2a2a"></div>
+        <div id="dgtV" style="width:64px;height:64px;border-radius:50%;background:#5a502a"></div>
+        <div id="dgtX" style="width:64px;height:64px;border-radius:50%;background:#2a4a2a"></div>
+      </div>
+      <p id="dgtKq" style="font-weight:700;color:var(--brown);font-size:1.15rem;margin:.6em 0 .2em">Sẵn sàng chưa?</p>
+      <p id="dgtGoi" style="margin:.2em 0 .8em"></p>
+      <div class="nt-btns" style="justify-content:center"><button type="button" id="dgtGo" class="on">🚦 Bắt đầu</button></div>
+    </div>
+
+    <h2>Luật chơi</h2>
+    <ol class="nt-box" style="padding:14px 18px 14px 2.4em;line-height:1.6">
+      <li><b>🟢 Đèn xanh:</b> đi quanh phòng theo một con vật cô gọi: bước voi, nhảy ếch, bò mèo.</li>
+      <li><b>🟡 Đèn vàng:</b> đi thật chậm, chậm như rùa, thở ra dài theo bước chân.</li>
+      <li><b>🔴 Đèn đỏ:</b> dừng lại, làm tư thế cô gọi: cái cây, ngôi sao, núi, chim. Giữ ba hơi thở.</li>
+      <li>Đèn đỏ cuối cùng là tư thế em bé hoặc nằm nghỉ. Trò chơi kết thúc trong yên lặng.</li>
+    </ol>
+
+    <h2>Ba cách chơi</h2>
+    <div class="nt-three">
+      <div><h3>🚗 Xe ô tô</h3><p>Bé cầm “vô lăng” tưởng tượng. Đèn xanh lái xe đi, đèn đỏ “đỗ xe” bằng tư thế núi. Hợp với lớp 3 đến 4 tuổi.</p></div>
+      <div><h3>🧑‍✈️ Bé làm cảnh sát</h3><p>Mỗi lượt một bé cầm ba tấm bìa màu điều khiển cả lớp. Bé được làm người dẫn, tự tin hơn.</p></div>
+      <div><h3>🌬️ Đèn thở</h3><p>Phiên bản ngồi yên: xanh là hít vào, vàng là giữ nhẹ, đỏ là thở ra. Dùng cuối buổi khi bé cần dịu lại.</p></div>
+    </div>
+
+    <div class="nt-box nt-warn">
+      <ul>
+        <li>Dọn chỗ trước khi chơi: không đồ chơi trên sàn, có khoảng cách giữa các bé.</li>
+        <li>Đèn xanh là <b>đi</b>, không phải chạy. Lớp đông, sàn trơn thì chỉ cho đi nhanh tại chỗ.</li>
+        <li>Không loại bé ra khỏi trò chơi khi bé “vượt đèn đỏ”. Cô cười và mời bé làm lại tư thế.</li>
+        <li>Bé thường xuyên không dừng được, hay va chạm, khó chờ so với các bạn cùng tuổi: quan sát thêm, trao đổi nhẹ nhàng với gia đình.</li>
+      </ul>
+    </div>
+    <p>Nói cho trung thực: chưa có nghiên cứu riêng về trò đèn giao thông yoga. Những trò “dừng, đi” có luật như thế này được các nhà nghiên cứu dùng để luyện khả năng tự kiểm soát ở trẻ mầm non, ví dụ nghiên cứu về trò chơi Red Light, Purple Light của Tominey và McClelland (2011).</p>
+
+    <details class="nt-ref"><summary>Nguồn tham khảo</summary>
+      <ul>
+        <li>Tominey S.L., McClelland M.M. (2011). Red light, purple light: findings from a randomized trial using circle time games to improve behavioral self-regulation in preschool. <i>Early Education and Development</i>, 22(3), 489-519.</li>
+      </ul>
+    </details>
+    <p class="cd-intro" style="margin-top:22px">Hình minh họa trong bài được vẽ cho bài viết. Xem thêm <a href="../tro-choi-tuong-da-yoga/">trò chơi tượng đá yoga</a>, <a href="../tro-choi-xuc-xac-yoga/">trò chơi xúc xắc yoga</a>, <a href="../20-tro-choi-lop-yoga/">20 trò chơi lớp yoga</a> và <a href="../#hlv-tre-em">khóa đào tạo HLV Yoga trẻ em</a>.</p>
+  </main>
+  <script>
+(function () {
+  document.querySelectorAll('.nt-flip').forEach(function (b) {
+    b.addEventListener('click', function () { b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); });
+  });
+  function tabs(id, S) {
+    var box = document.getElementById(id); if (!box) return;
+    var bs = box.querySelectorAll('.nt-btns button'), d = document.getElementById(id + 'D');
+    function show(i) {
+      bs.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+      d.innerHTML = '<h4>' + S[i][0] + '</h4>' + S[i][1].map(function (x) { return '<p>' + x + '</p>'; }).join('');
+    }
+    bs.forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
+    show(0);
+  }
+  var $ = function (x) { return document.getElementById(x); };
+  if ($('bcaBox')) {
+    var G = $('bcaHat'), N = 18, hat = [], giu = false, h = null, bay = 0;
+    function moi() {
+      G.innerHTML = ''; hat = []; bay = 0;
+      for (var i = 0; i < N; i++) {
+        var a = i / N * Math.PI * 2, x = 120 + 34 * Math.cos(a), y = 80 + 34 * Math.sin(a);
+        var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.innerHTML = '<line x1="120" y1="80" x2="' + x + '" y2="' + y + '" stroke="#d8d2c4" stroke-width="1.2"/><circle cx="' + x + '" cy="' + y + '" r="4" fill="#fff" stroke="#c9c2b0"/>';
+        G.appendChild(g); hat.push({ g: g, dx: 0, dy: 0, di: false });
+      }
+      $('bcaKq').textContent = 'Hít vào ngửi bông hoa...';
+    }
+    moi();
+    function chay() {
+      if (h) return;
+      h = setInterval(function () {
+        var dang = false;
+        hat.forEach(function (o) { if (o.di) { o.dx += 2.2; o.dy -= 1.1 + Math.random(); o.g.setAttribute('transform', 'translate(' + o.dx + ' ' + o.dy + ')'); o.g.style.opacity = Math.max(0, 1 - o.dx / 160); if (o.dx < 160) dang = true; } });
+        if (giu && Math.random() < .12) { var c = hat.filter(function (o) { return !o.di; }); if (c.length) { c[Math.floor(Math.random() * c.length)].di = true; bay++; dang = true; } }
+        if (giu) $('bcaKq').textContent = '🌬️ Thổi nhẹ... ' + bay + ' hạt đã bay';
+        if (!giu && !dang) { clearInterval(h); h = null; }
+      }, 50);
+    }
+    function bat(e) { e.preventDefault(); giu = true; chay(); }
+    function tha() { if (!giu) return; giu = false; $('bcaKq').textContent = bay >= N ? '🌼 Hết hạt rồi! Con thở ra thật dài. Bấm “Bông mới” nhé.' : '🌸 Hít vào ngửi hoa, rồi thở ra tiếp (' + bay + '/' + N + ' hạt)'; }
+    var B = $('bcaGo');
+    B.addEventListener('mousedown', bat); B.addEventListener('touchstart', bat, { passive: false });
+    ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(function (k) { B.addEventListener(k, tha); });
+    $('bcaLai').addEventListener('click', moi);
+  }
+  if ($('dgtBox')) {
+    var T = [['🌳 Cái cây', 'Đứng một chân, bàn chân kia đặt cổ chân, tay chắp trước ngực.'], ['⭐ Ngôi sao', 'Dang rộng hai chân, hai tay, ngực mở.'], ['⛰️ Ngọn núi', 'Đứng thẳng, hai chân sát nhau, tay dọc thân.'], ['🐦 Con chim', 'Đứng một chân, hai tay dang như cánh.'], ['🦩 Hồng hạc', 'Đứng một chân, chân kia co ra sau, vịn tường nếu cần.'], ['🌙 Mặt trăng', 'Hai tay chắp trên đầu, nghiêng người sang một bên.']];
+    var X = ['Bước voi thật nặng', 'Nhảy ếch tại chỗ', 'Đi kiễng chân như mèo', 'Bay như máy bay', 'Đi như cua ngang'];
+    var den = { d: $('dgtD'), v: $('dgtV'), x: $('dgtX') }, toi = { d: '#5a2a2a', v: '#5a502a', x: '#2a4a2a' }, sang = { d: '#e74c3c', v: '#f1c40f', x: '#2ecc71' }, hd = null, luot = 0;
+    function bat2(k) { Object.keys(den).forEach(function (c) { den[c].style.background = c === k ? sang[c] : toi[c]; den[c].style.boxShadow = c === k ? '0 0 18px ' + sang[c] : 'none'; }); }
+    function buoc() {
+      luot++;
+      if (luot > 9) { bat2('d'); $('dgtKq').textContent = '🔴 Đèn đỏ cuối cùng'; $('dgtGoi').textContent = 'Tư thế em bé, thở chậm 3 hơi. Hết trò chơi!'; $('dgtGo').textContent = '🔁 Chơi lại'; hd = null; return; }
+      var r = luot % 3, k = r === 1 ? 'x' : r === 2 ? 'v' : 'd';
+      if (k === 'x') { $('dgtKq').textContent = '🟢 Đèn xanh: đi!'; $('dgtGoi').textContent = X[Math.floor(Math.random() * X.length)]; }
+      if (k === 'v') { $('dgtKq').textContent = '🟡 Đèn vàng: đi thật chậm'; $('dgtGoi').textContent = 'Chậm như rùa, thở ra dài theo bước chân.'; }
+      if (k === 'd') { var t = T[Math.floor(Math.random() * T.length)]; $('dgtKq').textContent = '🔴 Đèn đỏ: ' + t[0]; $('dgtGoi').textContent = t[1] + ' Giữ ba hơi thở.'; }
+      bat2(k); hd = setTimeout(buoc, k === 'd' ? 7000 : 4000 + Math.random() * 2000);
+    }
+    $('dgtGo').addEventListener('click', function () { if (hd) { clearTimeout(hd); hd = null; this.textContent = '🚦 Bắt đầu'; bat2(''); $('dgtKq').textContent = 'Sẵn sàng chưa?'; $('dgtGoi').textContent = ''; return; } luot = 0; this.textContent = '⏹️ Dừng'; buoc(); });
+  }
+  tabs('chdBox', [
+    ['🔔 Chuông', ['🔔 Gõ một tiếng chuông nhẹ. Cả lớp lắng nghe đến khi tiếng chuông tắt hẳn.', '✋ Ai nghe tiếng chuông tắt thì giơ tay. Lớp tự yên lặng mà cô không cần nói.', '💡 Dùng khi chuyển từ hoạt động sôi động sang yên tĩnh.']],
+    ['🎵 Bài hát', ['🎵 Một câu hát ngắn của riêng lớp, ví dụ: “Thảm của em, chỗ của em, ngồi xuống nào, thở thật êm”.', '🔁 Hát giống nhau mỗi buổi. Sau vài tuần, câu hát vừa vang lên là bé đã về thảm.', '💡 Hợp với lớp 2 đến 5 tuổi.']],
+    ['✋ Bàn tay', ['✋ Cô giơ một tay lên, không nói. Bé nào thấy thì giơ tay theo và im lặng.', '👀 Tay giơ lan dần khắp lớp như sóng.', '💡 Không cần cao giọng. Hợp với lớp đông.']],
+    ['🔢 Đếm ngược', ['🔢 “Năm, bốn, ba, hai, một”. Đến số một, bé về thảm, ngồi tư thế núi.', '🤫 Mỗi số nói nhỏ dần.', '💡 Dùng để kết thúc trò chơi mà không có ai bị “dừng giữa chừng” đột ngột.']],
+    ['🌬️ Một hơi thở', ['🌬️ “Cả lớp cùng hít vào thật sâu... thở ra thật dài.”', '🙌 Tay giơ lên khi hít, hạ xuống khi thở ra.', '💡 Một hơi thở chung là cách nhanh nhất để cả lớp về cùng một nhịp.']],
+    ['🐢 Đi như con vật', ['🐢 Thay vì “về chỗ”, cô nói “bò về thảm như rùa” hoặc “nhón chân về như mèo”.', '😄 Việc di chuyển thành một phần của trò chơi, không có khoảng trống để chạy lung tung.', '💡 Hợp khi cần đổi chỗ, đổi đội hình.']],
+    ['🎒 Việc nhỏ', ['🎒 Giao việc cho bé: “Bạn A cất chuông, bạn B phát khăn.”', '🤝 Bé có việc thì ít đi lang thang.', '💡 Đổi người làm mỗi buổi để bé nào cũng được giúp cô.']]
+  ]);
+})();
+  </script>
+
+  <footer class="site-footer">
+    <div class="wave"></div>
+    <p class="copyright">© <span id="year">2026</span> Sophia Yoga. Mọi quyền được bảo lưu.</p>
+  </footer>
+  <script src="../js/main.js?v=20261026a"></script>
+  <div class="contact-float" aria-label="Liên hệ nhanh">
+    <a href="tel:0349270304" class="cf-btn cf-call" aria-label="Gọi điện cho Sophia 0349 270 304"><span class="cf-ic">📞</span><span class="cf-tx">Gọi ngay</span></a>
+    <a href="https://zalo.me/0349270304" class="cf-btn cf-zalo" target="_blank" rel="noopener" aria-label="Nhắn Zalo cho Sophia"><span class="cf-ic cf-zalo-ic">Zalo</span><span class="cf-tx">Nhắn Zalo</span></a>
+    <a href="https://m.me/zuzu.smile.9" class="cf-btn cf-mess" target="_blank" rel="noopener" aria-label="Nhắn Messenger cho Sophia"><span class="cf-ic">💬</span><span class="cf-tx">Messenger</span></a>
+  </div>
+</body>
+</html>
